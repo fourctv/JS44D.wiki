@@ -7,7 +7,7 @@ Data Models contain 3 types, blocks, of declarations:
   - example: `public static kLocationName:string = 'Location.LocationName';`
   - and you can use it for example in: ` query = Location.kLocationName + ";=;Lisbon";`
   - using it that way avoid spelling errors and gives you code completion
-- an array of field description objects, which are used for identifying all fields in a table and their attributes
+- an array of field description objects, which are used for declaring all fields in a table and their attributes
   -  example: `{name:'RecordID', longname:'Licensee.RecordID', type:'number', required:true, readonly:true, indexed:true, unique:true}`
   - or: `{name:'LicenseStatus', longname:'Licensee.LicenseStatus', type:'string', list:'Status', length:20}`
 - and a list of getter/setter for each field in the table
@@ -17,7 +17,28 @@ Data Models contain 3 types, blocks, of declarations:
 	set Phone(v:string) {this.set('Phone',v);}
 ```
 
-***
+## Field Declarations
+The array of Field Description objects that declare each field's attributes can take the following properties:
+- **name**: the field name; this is a mandatory property and corresponds to the field's getter/setter functions
+- **longname**: if a database table field, the is the 4D field name in dot log format, as in `table.field`
+- **type**: the field type, which can take the following values:
+  - _text_: 4D field type alpha or text
+  - _number_: 4D field is integer, longint or real
+  - _boolean_: a boolean field
+  - _date_: a 4D date type field
+  - _time_: a 4D time field
+  - _json_: field is a 4D Object
+- **formula**: field contents is calculated on 4D side; this property is  4D expression that returns a String value; it is called when populating the record data
+- **subTable**: represents a collection of related records; property is a Data Model class that corresponds to the related record class declaration; _joinFK_ and _joinPK_ properties are required when declaring a _subTable_ field
+- **joinFK**: the name of the foreign key field in the related many table; in dot long format, `table.field`
+- **joinPK**: the name of the main table primary key field to use when retrieving the subordinate records; also in dot format, `table.field`
+- **isrelated**: indicates that the field is a related field, coming from a different table
+- **readonly**: field is read only, can't be modified
+- **list**: the name of 4D Choice List associated to the field
+- **required**: field is mandatory, that is it cannot be empty
+- **length**: the field length, if an Alpha field
+
+## Example Data Model
 
 Here is a complete example of a Data Model class definition:
 ```
