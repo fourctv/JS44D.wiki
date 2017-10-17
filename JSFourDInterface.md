@@ -1,0 +1,76 @@
+This is the base service class that implements most of the calls to **[4D RESTApi](https://github.com/fourctv/FourDRESTApi)**.
+
+It is an Injectable class, and it should be injected in the constructor of classes that need access to its functions.
+
+The class provides the following static properties:
+- **currentUser**: the currently signed in user name
+- **currentUserID**: the currently signed in user ID (longint)
+- **authentication**:  authentication response object, returned by the **[REST_Authenticate](https://github.com/fourctv/FourDRESTApi/wiki/REST_Authenticate)** call
+- **sessionKey**: the current session token, that must be present in all requests sent to 4D
+- **fourDUrl**: the URL to the 4D Database backend web server; it defaults to the initiator URL but can be modified by the main app with the URL that points to 4D web server.
+
+The class also generates the following events that can be trapped by the main app:
+- **userHasSignedIn**: that event is dispatched whenever a user has successfully signed is, after a call to the **signIn** function; the event's payload is the signed in user name
+
+The following functions are provided by this service class:
+
+### call4DRESTMethod Function
+This is a wrapper function that can be used to make HTTP POST requests to the 4D RESTApi entry points. The function automatically adds the required _Session Token_ and message _hash_ to the POST payload.
+
+Function takes 2 arguments:
+- _fourdMethod_: the 4D Method name to call via a 4DAction HTTP POST request
+- _body_: the POST request body to send to 4D; an object that will be converted into a POST form vars
+
+The function returns an **Observable**, which the caller can subscribe to, to act upon 4D's response to the request.
+
+Example:
+```
+  this.fourD.call4DRESTMethod('REST_LoadData', body)
+    .subscribe(
+        response => {
+             let jsonData = response.json();
+              ..... do whatever you need to do with the response
+        },
+        error => {
+             console.log('error:' + error.text());
+        });
+```
+
+### signIn Function
+This function will attempt to sign into a 4D Database backend, by sending a **REST_Authenticate** request. The response from 4D is handled by the function, which will populate the **JSFourDInterface** static variables above.
+
+The function takes 2 arguments:
+- _user_: the user name
+- _pwd_: the user password
+
+The function returns a **Promise**, that can be subscribed to to handle 4D's authentication response.
+
+The function also dispatches the **userHasSignedIn** event, which the main app can trap and act upon.
+
+Example:
+```
+   this.fourD.signIn(this.username, this.password)
+       .then((authentication) => {
+                console.log('authenticated:', authentication);
+            })
+       .catch((e) => {
+                console.log(e);
+            });
+```
+
+### get4DList Function
+A function that will call 4D Database backend to obtain all items of a 4D Choice List.
+
+The function takes only one argument:
+- _listName_: the 4D Choice List name to retrieve
+
+Function returns a **Promise**, of an Array, which user can subscribe to it to get the 4D Choice List contents.
+
+The retrieved 4D Choice Lists contents is cached by this class, so any subsequent calls for the same _listName_ will return immediately, without calling 4D. That reduces network traffic.
+
+Example call:
+```
+   this.fourD.get4DList(this.listName)
+       .then((values) => { this.listOptions = ['', ...values]; })
+       .catch((reason) => { console.log('error', reason); });
+```
