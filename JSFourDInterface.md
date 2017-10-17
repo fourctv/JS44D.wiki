@@ -14,7 +14,9 @@ The class also generates the following events that can be trapped by the main ap
 
 The following functions are provided by this service class:
 
-### call4DRESTMethod Function
+***
+
+## call4DRESTMethod Function
 This is a wrapper function that can be used to make HTTP POST requests to the 4D RESTApi entry points. The function automatically adds the required _Session Token_ and message _hash_ to the POST payload.
 
 Function takes 2 arguments:
@@ -36,7 +38,7 @@ Example:
         });
 ```
 
-### signIn Function
+## signIn Function
 This function will attempt to sign into a 4D Database backend, by sending a **REST_Authenticate** request. The response from 4D is handled by the function, which will populate the **JSFourDInterface** static variables above.
 
 The function takes 2 arguments:
@@ -58,7 +60,7 @@ Example:
             });
 ```
 
-### get4DList Function
+## get4DList Function
 A function that will call 4D Database backend to obtain all items of a 4D Choice List.
 
 The function takes only one argument:
@@ -74,3 +76,20 @@ Example call:
        .then((values) => { this.listOptions = ['', ...values]; })
        .catch((reason) => { console.log('error', reason); });
 ```
+
+## update4DList Function
+This function will send a request to 4D Database backend to update the items, contents, of a 4D Choice List.
+
+The function takes 2 arguments:
+- _listName_: the 4D Choice List name to update
+- _listValues-: an array with all the 4D Choice List items value; items will replace the Choice List contents on 4D side 
+
+Function returns a **Promise**, which user can subscribe to act upon the request completion.
+
+The 4D Choice List cache maintained by this class will be updated with the new Choice List contents.
+
+Example call:
+```
+   this.fourD.update4DList(this.selectedListName, this.listItems);
+```
+
