@@ -1,11 +1,11 @@
-A service class that represents a collection of 4D records. It is basically an Array of **[JSFourDModel](https://github.com/fourctv/JS44D/wiki/JSFourDModel-Class)** instances.
+A service class that represents a collection of 4D records. It is basically an Array of **[FourDModel](https://github.com/fourctv/JS44D/wiki/FourDModel-Class)** instances.
 
 Instances of this class represent a 4D Database record set.
 
 This class provides the following public properties:
 
-- **model**: **JSFourDModel** class whose instances populate the record set array
-- **models**: the Array of **JSFourDModel** instances representing a record set
+- **model**: **FourDModel** class whose instances populate the record set array
+- **models**: the Array of **FourDModel** instances representing a record set
 - **queryString**: a default [_Query String_](https://github.com/fourctv/FourDRESTApi/wiki/The-JS44D-Query-String), used when no actual query is provided
 - **filterOptions**: a default [Filter Options](https://github.com/fourctv/FourDRESTApi/wiki/The-JS44D-Query-String) to apply on all record retrievals, thus setting an additional criteria for all records in the collection
 - **orderBy**: a default Order By, so that records are retrieved from 4D in a specific sort order
@@ -13,11 +13,11 @@ This class provides the following public properties:
 
 ***
 
-The **JSFourDCollection** class provides the following public functions:
+The **FourDCollection** class provides the following public functions:
 
 
 ## getRecords() Function
-Use this function to retrieve a list of records from a 4D Database, populating the **JSFourDCollection's** instance record set. It sends a [**REST_GetRecords**](https://github.com/fourctv/FourDRESTApi/wiki/REST_GetRecords) request to 4D, and uses the response to populate the record set array.
+Use this function to retrieve a list of records from a 4D Database, populating the **FourDCollection's** instance record set. It sends a [**REST_GetRecords**](https://github.com/fourctv/FourDRESTApi/wiki/REST_GetRecords) request to 4D, and uses the response to populate the record set array.
 
 The function call takes up to 6 arguments, all optional, except for the first one:
 - **query**: a [_Query String_](https://github.com/fourctv/FourDRESTApi/wiki/The-JS44D-Query-String) with the criteria for the desired record selection to retrieve
@@ -29,4 +29,4 @@ The function call takes up to 6 arguments, all optional, except for the first on
   - _&gt;table.field_ : to sort records by table.field in ascending order
   - _&lt;table.field_ : to sort records by table.field in descending order
 
-The function returns a *Promise*, which the caller can subscribe to in order to perform some action after the record set is received. The *Promise* **result** is the Array **JSFourDModels** retrieved from 4D.
+The function returns a *Promise*, which the caller can subscribe to in order to perform some action after the record set is received. The *Promise* **result** is the Array **FourDModels** retrieved from 4D.
