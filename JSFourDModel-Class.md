@@ -76,7 +76,7 @@ The function returns a *Promise*, which the caller can subscribe to in order to 
 ## getRecords() Function
 Use this function to retrieve a list of records from a 4D Database, returning a **JSFourDCollection**. It sends a [**REST_GetRecords**](https://github.com/fourctv/FourDRESTApi/wiki/REST_GetRecords) request to 4D, and uses the response to populate the records array.
 
-The function call takes up to 6 arguments, all optional, but at least some must be present and not be null:
+The function call takes up to 6 arguments, all optional, except for the first one:
 - **query**: a [_Query String_](https://github.com/fourctv/FourDRESTApi/wiki/The-JS44D-Query-String) with the criteria to retrieve the desired record selection
 - **columns**: an Array listing the fields to retrieve for each record; if present only those fields will be retrieved, not the entire record
 - **startRec**: the index of the first record from the selection to return; default is **0**, the first record
