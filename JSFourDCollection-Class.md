@@ -1,0 +1,32 @@
+A service class that represents a collection of 4D records. It is basically an Array of **[JSFourDModel](https://github.com/fourctv/JS44D/wiki/JSFourDModel-Class)** instances.
+
+Instances of this class represent a 4D Database record set.
+
+This class provides the following public properties:
+
+- **model**: **[JSFourDModel]** class whose instances populate the records set array
+- **models**: the Array of **[JSFourDModel]** instances representing a record set
+- **queryString**: a default [_Query String_](https://github.com/fourctv/FourDRESTApi/wiki/The-JS44D-Query-String), used when no actual query is provided
+- **filterOptions**: a default Filter Options to apply on all record retrievals, thus setting a criteria for all records in the collection
+- **orderBy**: a default Order By, so that records are retrieved from 4D in a specific sort order
+- **totalRecordCount**: the number of records found in the last query
+
+***
+
+The **JSFourDCollection** class provides the following public functions:
+
+
+## getRecords() Function
+Use this function to retrieve a list of records from a 4D Database, populating the **JSFourDCollection's** instance record set. It sends a [**REST_GetRecords**](https://github.com/fourctv/FourDRESTApi/wiki/REST_GetRecords) request to 4D, and uses the response to populate the record set array.
+
+The function call takes up to 6 arguments, all optional, but at least some must be present and not be null:
+- **query**: a [_Query String_](https://github.com/fourctv/FourDRESTApi/wiki/The-JS44D-Query-String) with the criteria to retrieve the desired record selection
+- **columns**: an Array listing the fields to retrieve for each record; if present only those fields will be retrieved, not the entire record
+- **startRec**: the index of the first record from the selection to return; default is **0**, the first record
+- **numOfRecords**: the maximum number of records to retrieve _(used for paging)_; default is **-1**, meaning no maximum set, retrieve all selected records (from the **startRec** point)
+- **filterOptions**: an additional [_Query String_](https://github.com/fourctv/FourDRESTApi/wiki/The-JS44D-Query-String), to further reduce the resulting record selection; if set, the resulting record selection will have to meet both the _query_ and the _filterOptions_ criteria
+- **orderBy**: optional Order By clause to retrieve records in a desired sort order.
+  - _&gt;table.field_ : to sort records by table.field in ascending order
+  - _&lt;table.field_ : to sort records by table.field in descending order
+
+The function returns a *Promise*, which the caller can subscribe to in order to perform some action after the record set is received. The *Promise* **result** is a the Array **JSFourDModels** retrieved from 4D.
