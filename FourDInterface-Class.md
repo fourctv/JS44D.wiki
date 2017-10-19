@@ -39,7 +39,7 @@ Example:
 ```
 
 ## signIn Function
-This function will attempt to sign into a 4D Database backend, by sending a **REST_Authenticate** request. The response from 4D is handled by the function, which will populate the **JSFourDInterface** static variables above.
+This function will attempt to sign into a 4D Database backend, by sending a **REST_Authenticate** request. The response from 4D is handled by the function, which will populate the **FourDInterface** static variables above.
 
 The function takes 2 arguments:
 - _user_: the user name
@@ -92,4 +92,3 @@ Example call:
 ```
    this.fourD.update4DList(this.selectedListName, this.listItems);
 ```
-
