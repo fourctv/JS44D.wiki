@@ -2,7 +2,7 @@ This service class is the **Data Model** base class. It provides the ability to 
 
 This class builds upon the Data Model functionality, as described in the [**Data Model** wiki page](https://github.com/fourctv/JS44D/wiki/Data-Modeling). 
 
-All 4D table's Data Models extend this **JSFourDModel** class, describing each of the table's fields and providing getter/setter for each field.
+All 4D table's Data Models extend this **FourDModel** class, describing each of the table's fields and providing getter/setter for each field.
 
 Instances of this class, and its extensions, represent a record in the database.
 
@@ -16,7 +16,7 @@ This class provides the following public properties:
 
 ***
 
-The **JSFourDModel** class provides the following public functions:
+The **FourDModel** class provides the following public functions:
 
 ## get() and set() Functions
 The get() and set() functions are used to get/set records properties (fields) contents.
@@ -30,7 +30,7 @@ Those functions should be called in each of the table's fields getter/setter fun
 Those functions allow the class to identify fields that have been modified during a session, which allows it to optimize **updateRecord()** calls, as only fields that have been indeed modified and set in the update request.
 
 ## getRecord() Function
-Use this function to retrieve the contents of a 4D Record and fill in all the properties of a **JSFourDModel** instance. It sends a [**REST_LoadData**](https://github.com/fourctv/FourDRESTApi/wiki/REST_LoadData) request to 4D, and uses the response to populate the instance fields.
+Use this function to retrieve the contents of a 4D Record and fill in all the properties of a **FourDModel** instance. It sends a [**REST_LoadData**](https://github.com/fourctv/FourDRESTApi/wiki/REST_LoadData) request to 4D, and uses the response to populate the instance fields.
 
 The function call takes up to 3 arguments, all optional, but at least one must be present and not be null:
 - **recordNumber**: the _4D Database Record Number_, that identifies the record to retrieve
@@ -40,7 +40,7 @@ The function call takes up to 3 arguments, all optional, but at least one must b
 The function returns a *Promise*, which the caller can subscribe to in order to perform some action after the record is received and data is ready.
 
 ## refresh() Function
-This function will simply reload the current record in a **JSFourDModel** instance.
+This function will simply reload the current record in a **FourDModel** instance.
 
 The function takes no arguments, and assumes a record has been previously loaded via **getRecord()**. It'll reload the same record.
 
@@ -74,7 +74,7 @@ If a record has any subordinate records, that is records in other tables the rel
 The function returns a *Promise*, which the caller can subscribe to in order to perform some action after the record is deleted from the database.
 
 ## getRecords() Function
-Use this function to retrieve a list of records from a 4D Database, returning a **JSFourDCollection**. It sends a [**REST_GetRecords**](https://github.com/fourctv/FourDRESTApi/wiki/REST_GetRecords) request to 4D, and uses the response to populate the records array.
+Use this function to retrieve a list of records from a 4D Database, returning a **FourDCollection**. It sends a [**REST_GetRecords**](https://github.com/fourctv/FourDRESTApi/wiki/REST_GetRecords) request to 4D, and uses the response to populate the records array.
 
 The function call takes up to 6 arguments, all optional, except for the first one:
 - **query**: a [_Query String_](https://github.com/fourctv/FourDRESTApi/wiki/The-JS44D-Query-String) with the criteria for the desired record selection to retrieve
@@ -86,11 +86,11 @@ The function call takes up to 6 arguments, all optional, except for the first on
   - _&gt;table.field_ : to sort records by table.field in ascending order
   - _&lt;table.field_ : to sort records by table.field in descending order
 
-The function returns a *Promise*, which the caller can subscribe to in order to perform some action after the record set is received. The *Promise* **result** is a **JSFourDCollection** holding the selected record set.
+The function returns a *Promise*, which the caller can subscribe to in order to perform some action after the record set is received. The *Promise* **result** is a **FourDCollection** holding the selected record set.
 
 ***
 
-The **JSFourDModel** class also provides a set of utility functions.
+The **FourDModel** class also provides a set of utility functions.
 
 ### recordNumber()
 Function returns 4D Database record number, for the instance's current record.
