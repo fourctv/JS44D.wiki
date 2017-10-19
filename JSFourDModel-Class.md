@@ -77,9 +77,9 @@ The function returns a *Promise*, which the caller can subscribe to in order to 
 Use this function to retrieve a list of records from a 4D Database, returning a **JSFourDCollection**. It sends a [**REST_GetRecords**](https://github.com/fourctv/FourDRESTApi/wiki/REST_GetRecords) request to 4D, and uses the response to populate the records array.
 
 The function call takes up to 6 arguments, all optional, except for the first one:
-- **query**: a [_Query String_](https://github.com/fourctv/FourDRESTApi/wiki/The-JS44D-Query-String) with the criteria to retrieve the desired record selection
+- **query**: a [_Query String_](https://github.com/fourctv/FourDRESTApi/wiki/The-JS44D-Query-String) with the criteria for the desired record selection to retrieve
 - **columns**: an Array listing the fields to retrieve for each record; if present only those fields will be retrieved, not the entire record
-- **startRec**: the index of the first record from the selection to return; default is **0**, the first record
+- **startRec**: the index of the first record from the record selection to return; default is **0**, the first record
 - **numOfRecords**: the maximum number of records to retrieve; used for paging; default is **-1**, meaning no maximum set, retrieve all selected records (from the **startRec** point)
 - **filterOptions**: an additional [_Query String_](https://github.com/fourctv/FourDRESTApi/wiki/The-JS44D-Query-String), to further reduce the resulting record selection; if set, the resulting record selection will have to meet both the _query_ and the _filterOptions_ criteria
 - **orderBy**: optional Order By clause to retrieve records in a desired sort order.
