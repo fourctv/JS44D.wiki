@@ -39,6 +39,14 @@ The function call takes up to 3 arguments, all optional, but at least one must b
 
 The function returns a *Promise*, which the caller can subscribe to in order to perform some action after the record is received and data is ready.
 
+## refresh() Function
+This function will simply reload the current record in a **JSFourDModel** instance.
+
+The function takes no arguments, and assumes a record has been previously loaded via **getRecord()**. It'll reload the same record.
+
+The function returns a *Promise*, which the caller can subscribe to in order to perform some action after the record is received and data is ready.
+
+
 ## insertRecord() Function
 This is the function that creates new record on a 4D Database. It sends a [**REST_PostData**](https://github.com/fourctv/FourDRESTApi/wiki/REST_PostData) request, with an *insert* action.
 
@@ -47,5 +55,35 @@ The function call does not take any arguments and assumes the record instance ha
 The function returns a *Promise*, which the caller can subscribe to in order to perform some action after the record is added to the database. If the record has been accepted by 4D and has been added to the database, the instance's *recordID* field be have been populated, along with its *Record Number*.
 
 ## updateRecord() Function
+This is the function that updates a record on a 4D Database. It sends a [**REST_PostData**](https://github.com/fourctv/FourDRESTApi/wiki/REST_PostData) request, with an *update* action.
+
+The function call does not take any arguments and assumes the record instance has already been populated, and some fields have been modified.
+
+The request sent to 4D will only include data for fields that have been modified. Fields that have not been touched will not be sent, thus saving on network traffic.
+
+The function returns a *Promise*, which the caller can subscribe to in order to perform some action after the record is saved to the database.
 
 ## deleteRecord() Function
+This is the function to delete record from a 4D Database. It sends a [**REST_PostData**](https://github.com/fourctv/FourDRESTApi/wiki/REST_PostData) request, with a *delete* action.
+
+The function call takes one optional argument:
+- **cascade**: a boolean, if set to *true* it indicates a cascade delete, that is the selected record and any subordinate; optional argument, the default is *false*; **_(please use with care)_**
+
+If a record has any subordinate records, that is records in other tables the relate to the record being deleted, the delete operation will fail. Unless the *cascade* argument is set to *true*, in which case all subordinate records are also deleted.
+
+The function returns a *Promise*, which the caller can subscribe to in order to perform some action after the record is deleted from the database.
+
+## getRecords() Function
+Use this function to retrieve a list of records from a 4D Database, returning a **JSFourDCollection**. It sends a [**REST_GetRecords**](https://github.com/fourctv/FourDRESTApi/wiki/REST_GetRecords) request to 4D, and uses the response to populate the records array.
+
+The function call takes up to 6 arguments, all optional, but at least some must be present and not be null:
+- **query**: a [_Query String_](https://github.com/fourctv/FourDRESTApi/wiki/The-JS44D-Query-String) with the criteria to retrieve the desired record selection
+- **columns**: an Array listing the fields to retrieve for each record; if present only those fields will be retrieved, not the entire record
+- **startRec**: the index of the first record from the selection to return; default is **0**, the first record
+- **numOfRecords**: the maximum number of records to retrieve; used for paging; default is **-1**, meaning no maximum set, retrieve all selected records (from the **startRec** point)
+- **filterOptions**: an additional [_Query String_](https://github.com/fourctv/FourDRESTApi/wiki/The-JS44D-Query-String), to further reduce the resulting record selection; if set, the resulting record selection will have to meet both the _query_ and the _filterOptions_ criteria
+- **orderBy**: optional Order By clause to retrieve records in a desired sort order.
+  - _&gt;table.field_ : to sort records by table.field in ascending order
+  - _&lt;table.field_ : to sort records by table.field in descending order
+
+The function returns a *Promise*, which the caller can subscribe to in order to perform some action after the record set is received. The *Promise* **result** is a **JSFourDCollection** holding the selected record set.
