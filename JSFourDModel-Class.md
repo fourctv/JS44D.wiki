@@ -87,3 +87,25 @@ The function call takes up to 6 arguments, all optional, but at least some must 
   - _&lt;table.field_ : to sort records by table.field in descending order
 
 The function returns a *Promise*, which the caller can subscribe to in order to perform some action after the record set is received. The *Promise* **result** is a **JSFourDCollection** holding the selected record set.
+
+***
+
+The **JSFourDModel** class also provides a set of utility functions.
+
+### recordNumber()
+Function returns 4D Database record number, for the instance's current record.
+
+### isRecordLoaded()
+Function returns _true_ if a record is indeed loaded.
+
+### clearRecord()
+This function will clear the record loaded, thus leaving the instance with no actual data.
+
+### recordIsDirty()
+Function returns _true_ if any field has been modified in the record instance, since it was last loaded.
+
+### clearRecordDirtyFlag()
+This function will clear the _record dirty_ flag.
+
+### getFieldProperties()
+Function takes a _field name_ argument, and returns the field description, as set in the **fields** Array.
