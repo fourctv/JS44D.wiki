@@ -1,4 +1,4 @@
-The interface between the **JS44D** Library and 4D's **RESTApi** Component to interact with database records is done via a **_Data Modeling_** functionality. That is done thru the **FourDDataModel**, which implements the base functionality to retrieve, create, update and delete records on 4D side.
+The interface between the **JS44D** Library and 4D's **RESTApi** Component to interact with database records is done via a **_Data Modeling_** functionality. That is done thru the **FourDModel**, which implements the base functionality to retrieve, create, update and delete records on 4D side.
 
 On _Typescript_ side, each 4D Table is represented by its _Data Model_ class, which is an extension to the **FourDModel** class. Those classes can be generated from 4D, as described in this [wiki page](https://github.com/fourctv/JS44D/wiki/How-to-Generate-a-JS44D-Data-Model).
 
