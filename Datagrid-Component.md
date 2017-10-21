@@ -27,7 +27,7 @@ The **Datagrid** Component dispatches the following events:
 - **loadDataComplete**: emitted when grid data has been completely loaded; event's payload is the # of records received
 - **recordSelected**: emitted when a record is double-clicked; event's payload is the selected record instance
 
-### Properties
+### Class Properties
 **Datagrid** instances have the following properties:
 - **dataProvider**: the Grid's **FourDCollection** instance
 - **recordCount**: total record count on the current selection
