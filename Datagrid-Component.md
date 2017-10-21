@@ -2,7 +2,7 @@ This Component provides Data Grid functionality, to display and interact with a 
 
 [![https://gyazo.com/d75381f5cdbea2f9be82ce05bea845e4](https://i.gyazo.com/d75381f5cdbea2f9be82ce05bea845e4.png)](https://gyazo.com/d75381f5cdbea2f9be82ce05bea845e4)
 
-The component is based on a KendoUI Grid widget, and displays contents of _FourDModel_ instances, from a _FourDCollection_.
+The component is based on a [KendoUI Grid widget](https://docs.telerik.com/kendo-ui/controls/data-management/grid/overview), and displays contents of _FourDModel_ instances, from a _FourDCollection_.
 
 ### Inputs
 The component's -selector- is **datagrid**, and it has the following inputs:
