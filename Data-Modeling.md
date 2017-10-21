@@ -1,6 +1,6 @@
-The interface between the **JS44D** Library and 4D's **RESTApi** Component to interact with database records is done via a **_Data Modeling_** functionality. That is done thru the **JSFourDDataModel**, which implements the base functionality to retrieve, create, update and delete records on 4D side.
+The interface between the **JS44D** Library and 4D's **RESTApi** Component to interact with database records is done via a **_Data Modeling_** functionality. That is done thru the **FourDDataModel**, which implements the base functionality to retrieve, create, update and delete records on 4D side.
 
-On _Typescript_ side, each 4D Table is represented by its _Data Model_ class, which is an extension to the **JSFourDModel** class. Those classes can be generated from 4D, as described in this [wiki page](https://github.com/fourctv/JS44D/wiki/How-to-Generate-a-JS44D-Data-Model).
+On _Typescript_ side, each 4D Table is represented by its _Data Model_ class, which is an extension to the **FourDModel** class. Those classes can be generated from 4D, as described in this [wiki page](https://github.com/fourctv/JS44D/wiki/How-to-Generate-a-JS44D-Data-Model).
 
 Data Models contain 3 types, blocks, of declarations:
 - a set of static string constants for each field in the table, which can be used whenever you need a string for the field name
@@ -42,7 +42,7 @@ The array of Field Description objects that declare each field's attributes can 
 
 Here is a complete example of a Data Model class definition:
 ```
-import { FourDModel } from '../../js44D/js44D/JSFourDModel';
+import { FourDModel } from '../../js44D/js44D/FourDModel';
 
 export class Location extends FourDModel {
 
