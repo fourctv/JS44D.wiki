@@ -7,3 +7,6 @@ It allows for a user defined query form, advanced query functionality and the ab
 ### Query Band Buttons
 The Query Band widget includes a customizable set of buttons that provide the following functionality:
 
+* toggle query form
+![](https://i.gyazo.com/bf5c03a758fbece31ca54332ceda8a62.gif)
+
