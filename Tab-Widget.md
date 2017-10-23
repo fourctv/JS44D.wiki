@@ -6,6 +6,11 @@ It is made of actually two Components, with the following selectors:
 - **tabs**: is the wrapper selector for all tabs
 - **tab**: is the selector for individual tabs, and its content can be anything
 
+# Tab Input
+The **Tab** component has the following input variables:
+- **title**: the tab title text
+
+
 # Example usage
 Here is the example HTML for the sample above:
 
