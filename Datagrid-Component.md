@@ -53,13 +53,19 @@ The function takes 3 arguments:
 When the record set has been received from 4D, this function will emit the ***loadDataComplete** event.
 
 ### setOptions()
+Changes and set new [kendo-ui options](https://docs.telerik.com/kendo-ui/api/javascript/ui/grid#methods-setOptions).
 
 ### refresh()
+Refresh DataGrid data. Resends the query to 4D and refreshes displayed data.
 
 ### selectedRow()
+Returns currently selected grid row. Method returns the *FourDModel* for the currently selected row.
 
 ### selectedRowIndex()
+Method returns the index of the currently selected row.
 
 ### selectedRows()
+This method returns currently selected rows indices, if multiple selection enabled.
 
 ### exportGridToExcel()
+Exports grid data to Excel.
