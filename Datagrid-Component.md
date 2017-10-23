@@ -5,7 +5,7 @@ This Component provides Data Grid functionality, to display and interact with a 
 The component is based on a [KendoUI Grid widget](https://docs.telerik.com/kendo-ui/controls/data-management/grid/overview), and displays contents of [_FourDModel_](https://github.com/fourctv/JS44D/wiki/FourDModel-Class) instances, from a [_FourDCollection_](https://github.com/fourctv/JS44D/wiki/FourDCollection-Class).
 
 ### Inputs
-The component's _selector_ is **"datagrid"**, and it has the following inputs:
+The component's _selector_ is **&lt;datagrid&gt;**, and it has the following inputs:
 - **model**: the **FourDModel** class representing the 4D Database records displayed on the Grid
 - **columns**: the Grid's column configuration, which defines the [kendo-ui Grid columns](https://docs.telerik.com/kendo-ui/api/javascript/ui/grid#configuration-columns)
 - **selectionMode**: defines how grid selection should work (defaults to single, row)
