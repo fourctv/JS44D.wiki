@@ -14,8 +14,7 @@ constructor(private selector:ListSelectorDialog) {}
    this.selector.width = 600;
    this.selector.show(titleList, tipsList)
        .then(index => {
-            this.tmdb.tmdbRecord = this.tmdb.tmdbList[index];
-            this.tmdb.grabTMDBData(this.currentRecord).then(() => this.queryJustWatch());
+            // index has the selected item's index
             });
 ```
 
