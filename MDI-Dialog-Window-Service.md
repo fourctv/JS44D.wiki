@@ -34,13 +34,53 @@ import { LoginComponent } from '...';
 ## Modal Class Functions
 ### open()
 This function will open an independent Dialog Window, and it takes the following arguments:
-- **componentType The angular Component Class to render as the Dialog Window contents.
-- **parameters parameters to be passed to the dialog instance.
-- **config A Modal Configuration object (see below).
-- **allowMultiple indicates if multiple version of the same dialog are allowed; default is _false_.
-- **dialogID a dialog identification token to control multiple occurrences.
+- **componentType**: The angular Component Class to render as the Dialog Window contents.
+- **parameters**: parameters to be passed to the dialog instance.
+- **config**: A Modal Configuration object (see below).
+- **allowMultiple**: indicates if multiple version of the same dialog are allowed; default is _false_.
+- **dialogID**: a dialog identification token to control multiple occurrences.
+
+The function will return a _Promise_, that caller can subscribe to and act upon when the Dialog Window closes.
+
+### openDialog()
+This function will open an independent Dialog Window, and it takes the following arguments:
+- **componentType**: The angular Component Class to render as the Dialog Window contents, the class must have a static **ModalConfig** variable named `dialogConfig`.
+- **parameters**: parameters to be passed to the dialog instance.
+- **allowMultiple**: indicates if multiple version of the same dialog are allowed; default is _false_.
+- **dialogID**: a dialog identification token to control multiple occurrences.
 
 The function will return a _Promise_, that caller can subscribe to and act upon when the Dialog Window closes.
 
 ### openInside()
-### openDialog()
+This function will open an independent Dialog Window, and it takes the following arguments:
+- **componentType**: The angular Component Class to render as the Dialog Window contents.
+- **viewRef**: the ViewReference where the dialog is to open into, be a child of.
+- **parameters**: parameters to be passed to the dialog instance.
+- **config**: A Modal Configuration object (see below).
+- **allowMultiple**: indicates if multiple version of the same dialog are allowed; default is _false_.
+- **dialogID**: a dialog identification token to control multiple occurrences.
+
+The function will return a _Promise_, that caller can subscribe to and act upon when the Dialog Window closes.
+
+# The ModalConfig Class
+This class defines the properties of a Modal Dialog. It can be declared as a static variable, named *dialogConfig*, on classes representing Modal Dialog contents, which can then be opened via a call to `modal.openDialog()`.
+
+The class has the following properties:
+- **title**: the dialog title
+- **isModal**: if set to true indicates that the dialog window is modal; it can be closed by clicking outside the window
+- **isBlocking**:  A Blocking modal is not closable by clicking outside of the modal window
+- **isDraggable**: indicates if dialog window is draggable, movable
+- **isResizable**: indicates if window is resizable
+- **position**: an object with 2 properties:
+   - _top_: top window position, relative to the browser window; default 100px
+   - _left_: left window position, relative to the browser window; default 100px
+- **selfCentered**: if set to true, dialog will be self centered into the browser window when opened (_position_, if set, will be ignored)
+- **width**: window width, in pixels
+- **minWidth**: minimum window width, in pixels, used when resizing window
+- **height**: window height, in pixels
+- **minHeight**: minimum window height, in pixels, used when resizing window
+- **keyboard**: keyboard key that closes the window, default is `27` (escape key)
+- **actions**: a string array listing allowable window actions:
+  - _Maximize_:
+  - _Minimize_:
+  - _Close_:
