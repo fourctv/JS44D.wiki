@@ -2,7 +2,7 @@ This is a self-contained Dialog Component that provides UI and functionality for
 
 Example:
 
-![](https://i.gyazo.com/e2c57ff1bcbebec87d8cde35f662007e.png)
+![](https://i.gyazo.com/1fc7463b1a21d0ca667c7976173ff4c5.gif)
 
 And here is a sample usage of the List Selector Dialog:
 ```
