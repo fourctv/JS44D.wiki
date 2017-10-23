@@ -1,6 +1,6 @@
-A Query widget that provides functionality for querying a 4D Database, built upon a _FourDModel_. This component provides a generic widget for querying and acting upon a list of records.
+A Query widget that provides a UI wrapper for querying a 4D Database. This component provides a generic widget for querying and acting upon a list of records.
 
-It allows for a user defined query form, advanced query functionality and the ability to save and reuse queries. It also includes a button bar, which can have standard Add/Edit/Delete buttons as long as user defined buttons.
+It allows for a user defined query form. It provides buttons for advanced query functionality and the ability to save, and reuse, queries. It also includes a button bar, which can have standard Add/Edit/Delete buttons plus user defined buttons.
 
 The Query Band is simply a UI Component. It does not act when buttons are clicked, all it does is emit events when that happens. The user must subscribe to those events and act accordingly.
 
@@ -35,15 +35,15 @@ The Query Band widget includes a customizable set of buttons that provide the fo
 
 # Inputs
 The Query Band Component's *selector* is **&lt;query-band&gt;**, and it has the following Input variables:
-- **enableQBE**: enables the Advanced Query button; _true_ or _false_
-- **enableSETS**: enables the Save Searches/Sets button; _true_ or _false_
-- **enableSort**: enables the Sort button; _true_ or _false_
-- **enableExportGrid**: enables the Export To Excel button; _true_ or _false_
-- **enableButtonBar**: enables the Button Bar on the right hand side; _true_ or _false_
-- **enableAddRecord**: enables the Add button on the Button Bar; _true_ or _false_
-- **enableEditRecord**: enables the Edit button on the Button Bar; _true_ or _false_
-- **enableDeleteRecord**: enables the Delete button on the Button Bar; _true_ or _false_
-- **cascadeDeleteRecord**: the _delete_ is a cascade delete, when actioned; _true_ or _false_
+- **enableQBE**: enables the Advanced Query button; default is _true_
+- **enableSETS**: enables the Save Searches/Sets button; default is _true_
+- **enableSort**: enables the Sort button; default is _false_
+- **enableExportGrid**: enables the Export To Excel button; default is _true_
+- **enableButtonBar**: enables the Button Bar on the right hand side; default is _false_
+- **enableAddRecord**: enables the Add button on the Button Bar; default is _false_
+- **enableEditRecord**: enables the Edit button on the Button Bar; default is _true_
+- **enableDeleteRecord**: enables the Delete button on the Button Bar; default is _false_
+- **cascadeDeleteRecord**: the _delete_ is a cascade delete, when actioned; default is _false_
 
 # Events
 When any of the buttons on the Query Band are clicked, they generate events that user can subscribe to:
@@ -77,5 +77,3 @@ Here is an example on how to replace both Directives with user defined stuff:
 and the resulting Query Band would look like this:
 
 ![](https://i.gyazo.com/26e256554b42c432f7e9658b413dcb3c.png)
-
-
