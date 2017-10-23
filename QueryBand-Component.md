@@ -57,10 +57,10 @@ When any of the buttons on the Query Band are clicked, they generate events that
 - **queryDeleteRecord**: Delete button clicked
 
 # Custom Query Form and Buttons
-The QueryBand Component includes two Directives that allow Users to add a custom Query Form and Custom Buttons that will appear in the right place. Those directives are:
+The QueryBand Component includes two child components, which allow Users to add a custom Query Form and Custom Buttons that will appear in the right place. Those children components are:
 
-- **queryband**: that corresponds to the are below the query buttons, and should be replaced by a user defined component with a form users can fill in to run a query on 4D
-- **custombuttonbar**: an area to the left of the Add/Edit/Delete area, which users can replace by a set of custom buttons
+- **queryband**: that corresponds to the form area below the query buttons, and should be replaced by a user defined component form users can fill in to run a query on 4D
+- **custombuttonbar**: an area to the left of the Add/Edit/Delete buttons, which users can replace by a set of custom buttons
 
 Here is an example on how to replace both Directives with user defined stuff:
 ```
