@@ -7,7 +7,7 @@ The component is based on a [KendoUI Grid widget](https://docs.telerik.com/kendo
 ### Inputs
 The component's _selector_ is **"datagrid"**, and it has the following inputs:
 - **model**: the **FourDModel** class representing the 4D Database records displayed on the Grid
-- **columns**: the Grid's column configuration
+- **columns**: the Grid's column configuration, which defines the [kendo-ui Grid columns](https://docs.telerik.com/kendo-ui/api/javascript/ui/grid#configuration-columns)
 - **selectionMode**: defines how grid selection should work (defaults to single, row)
 - **filterable**: flag to indicate if grid is filterable, individual columns can have their own setting (defaults to true)
 - **sortable**: flag to indicate if grid is sortable, individual columns can have their own setting (defaults to true)
@@ -69,3 +69,40 @@ This method returns currently selected rows indices, if multiple selection enabl
 
 ### exportGridToExcel()
 Exports grid data to Excel.
+
+# Example
+Here is a sample Datagrid usage, for the image at the top.
+
+The HTML portion call's up the Datagrid selector and indicates its input values:
+```
+           <datagrid [height]="'calc(100% - 150px)'"
+                [model]="model"
+                [columns]="columnDefs"
+                [useLazyLoading]="true"
+                [optimizeGridLoading]="true"
+                [pageSize]="50"
+                [excelFilename]="'Lista de Clientes.xlsx'"
+                >
+            </datagrid>
+```
+
+The *model* and *columns* inputs bind to variables on the .ts side, tha indicates de *FourDModel* class that represet the records on the grid, and the columns to display:
+```
+    //
+    // Declare Datagrid input properties
+    //
+    public model = Licensee; // the record datamodel to use 
+
+    // the columns for the datagrid
+    public columnDefs = [
+        { title: 'ID', field: 'RecordID', width: 50 },
+        { title: 'Clínica', field: 'ClinicName', width: 450 },
+        { title: 'Cidade', field: 'City', width: 150 },
+        { title: 'Tipo', field: 'LicenseType', width: 50, filterable: { multi: true }  },
+        { title: 'Status', field: 'LicenseStatus', width: 80, filterable: { multi: true }  },
+        { title: 'Fee', field: 'MonthlyFee', format: '{0:c}', template:function (dataItem){return '<span style="float:right">'+kendo.format('{0:c}',dataItem.MonthlyFee)+'</span>'}, width: 80 },
+        { title: 'Phone Home', field: 'LastPhoneHome', template:function (dataItem){return (isNaN(dataItem.LastPhoneHome))?'':kendo.format('{0:d}',dataItem.LastPhoneHome)}, width: 80 },
+        { title: 'ID Best', field: 'IDBest', width: 80 },
+        { title: 'Contrato Best', field: 'ContratoBest', width: 80 }
+    ];
+```
