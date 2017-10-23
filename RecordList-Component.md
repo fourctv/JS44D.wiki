@@ -32,7 +32,7 @@ The Record List Component's selector is <record-list>, and it has the following 
 - **dialogInstance**: if the Record List runs inside a Dialog window, then that must be set to host's _ModalDialogInstance_, to allow automatic handling of Dialog window resizing
 
 # Properties
-A RecordList instance includes the following proeprties:
+A RecordList instance includes the following properties:
 - **queryBand**: the Query Band widget inside the Record List component
 - **theGrid**: the DataGrid widget inside the Record List component
 
