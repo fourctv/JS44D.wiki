@@ -7,7 +7,7 @@ This class provides the following public properties:
 - **model**: **FourDModel** class whose instances populate the record set array
 - **models**: the Array of **FourDModel** instances representing a record set
 - **queryString**: a default [_Query String_](https://github.com/fourctv/FourDRESTApi/wiki/The-JS44D-Query-String), used when no actual query is provided
-- **filterOptions**: a default [Filter Options](https://github.com/fourctv/FourDRESTApi/wiki/The-JS44D-Query-String) to apply on all record retrievals, thus setting an additional criteria for all records in the collection
+- **filterOptions**: a default [Filter Options](https://github.com/fourctv/FourDRESTApi/wiki/The-JS44D-Query-String) to apply on all record retrievals, thus setting an additional criteria for all records in the collection; can be replaced on a `getRecords()` call
 - **orderBy**: a default Order By, so that records are retrieved from 4D in a specific sort order
 - **totalRecordCount**: the number of records found in the last query
 
@@ -24,7 +24,7 @@ The function call takes up to 6 arguments, all optional, except for the first on
 - **columns**: an Array listing the fields to retrieve for each record; if present only those fields will be retrieved, not the entire record
 - **startRec**: the index of the first record from the record selection to return; default is **0**, the first record
 - **numOfRecords**: the maximum number of records to retrieve _(used for paging)_; default is **-1**, meaning no maximum set, retrieve all selected records (from the **startRec** point)
-- **filterOptions**: an additional [_Query String_](https://github.com/fourctv/FourDRESTApi/wiki/The-JS44D-Query-String), to further reduce the resulting record selection; if set, the resulting record selection will have to meet both the _query_ and the _filterOptions_ criteria
+- **filterOptions**: an additional [_Query String_](https://github.com/fourctv/FourDRESTApi/wiki/The-JS44D-Query-String), to further reduce the resulting record selection; if set, the resulting record selection will have to meet both the _query_ and the _filterOptions_ criteria; if `null`, the default _filterOptions_ will be used; if _blank_, then it'll override the default _filterOptions_
 - **orderBy**: optional Order By clause to retrieve records in a desired sort order.
   - _&gt;table.field_ : to sort records by table.field in ascending order
   - _&lt;table.field_ : to sort records by table.field in descending order
