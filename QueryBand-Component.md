@@ -37,7 +37,6 @@ The Query Band widget includes a customizable set of buttons that provide the fo
 The Query Band Component's *selector* is **&lt;query-band&gt;**, and it has the following Input variables:
 - **enableQBE**: enables the Advanced Query button; default is _true_
 - **enableSETS**: enables the Save Searches/Sets button; default is _true_
-- **enableSort**: enables the Sort button; default is _false_
 - **enableExportGrid**: enables the Export To Excel button; default is _true_
 - **enableButtonBar**: enables the Button Bar on the right hand side; default is _false_
 - **enableAddRecord**: enables the Add button on the Button Bar; default is _false_
@@ -49,7 +48,6 @@ The Query Band Component's *selector* is **&lt;query-band&gt;**, and it has the 
 When any of the buttons on the Query Band are clicked, they generate events that user can subscribe to:
 - **queryFromQBE**: Advanced Query button clicked
 - **queryRefresh**: Refresh Query button clicked
-- **querySortGrid**: Sort button clicked
 - **queryExportGrid**: Export to Excel button clicked
 - **queryManageSets**: Save/Reuse Searches/Sets button clicked
 - **queryAddRecord**: Add button clicked
