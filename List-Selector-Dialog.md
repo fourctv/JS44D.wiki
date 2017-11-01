@@ -30,5 +30,7 @@ A ListSelectorDialog instance provides the following functions:
 This is the function one uses to bring up and display a selector dialog. It takes two arguments:
 - **itemsList**: a string array, with the list of items to display in the dialog (it is a single column list)
 - **itemsTips**: (optional), also a string array, with a list of tips for each item on the selector list; will be used as a tooltip for each item
+- **message**: (optional) message text to be displayed at the bottom of the list
+- **buttonLabel**: (optional) the label for the button at the bottom; default is "Select"
 
 The function returns a **Promise**, which users can subscribe to, and whose result is the index for the selected item.
