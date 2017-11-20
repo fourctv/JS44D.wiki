@@ -21,7 +21,7 @@ export class ShellUsersEx extends ShellUsers {
 }
 ```
 
-On 4D side, there must be a relation defined between **ShellUsers** and **Location**. The **JSFourDModel** class, by way of the **RESTApi** 4D component, will resolve that relation when retrieving records via instances of this **ShellUsersEx** class.
+On 4D side, there must be a relation defined between **ShellUsers** and **Location**. The **FourDModel** class, by way of the **RESTApi** 4D component, will resolve that relation when retrieving records using this **ShellUsersEx** class.
 
 ## Subordinate Record List Example
 This is an example where we want to retrieve a record along with subordinate, related many, records.
