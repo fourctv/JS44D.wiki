@@ -93,7 +93,7 @@ Here is a sample Datagrid usage, for the image at the top.
 The HTML portion call's up the Datagrid selector and indicates its input values:
 ```
            <datagrid [height]="'calc(100% - 150px)'"
-                [model]="model"
+                [model]="modelDef"
                 [columns]="columnDefs"
                 [useLazyLoading]="true"
                 [optimizeGridLoading]="true"
@@ -108,7 +108,7 @@ The *model* and *columns* inputs bind to variables on the .ts side, tha indicate
     //
     // Declare Datagrid input properties
     //
-    public model = Licensee; // the record datamodel to use 
+    public modelDef = Licensee; // the record datamodel to use 
 
     // the columns for the datagrid
     public columnDefs = [
