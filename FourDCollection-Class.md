@@ -29,4 +29,4 @@ The function call takes up to 6 arguments, all optional, except for the first on
   - _&gt;table.field_ : to sort records by table.field in ascending order
   - _&lt;table.field_ : to sort records by table.field in descending order
 
-The function returns a *Promise*, which the caller can subscribe to in order to perform some action after the record set is received. The *Promise* **result** is the Array **FourDModels** retrieved from 4D.
+The function returns a *Promise*, which the caller can subscribe to in order to perform some action after the record set is received. The *Promise* **result** is the **FourDModels** Array retrieved from 4D.
