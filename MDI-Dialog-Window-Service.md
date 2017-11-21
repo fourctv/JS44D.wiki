@@ -12,7 +12,7 @@ The service is comprised of a provider class, **Modal**, and auxiliary classes *
 Here is an example on how to use it:
 ```
 import { ViewContainerRef } from '@angular/core';
-import { Modal } from '../js44D/angular2-modal/providers/Modal';
+import { Modal } from 'js44D/ui';
 import { LoginComponent } from '...';
 ...
    constructor (private modal: Modal, private hostViewRef: ViewContainerRef) {
@@ -57,7 +57,7 @@ This function will open an independent Dialog Window, and it takes the following
 - **viewRef**: the ViewReference where the dialog is to open into, be a child of.
 - **parameters**: parameters to be passed to the dialog instance.
 - **config**: A Modal Configuration object (see below).
-- **allowMultiple**: indicates if multiple version of the same dialog are allowed; default is _false_.
+- **allowMultiple**: indicates if multiple versions of the same dialog are allowed; default is _false_.
 - **dialogID**: a dialog identification token to control multiple occurrences.
 
 The function will return a _Promise_, that caller can subscribe to and act upon when the Dialog Window closes.
@@ -80,7 +80,7 @@ The class has the following properties:
 - **height**: window height, in pixels
 - **minHeight**: minimum window height, in pixels, used when resizing window
 - **keyboard**: keyboard key that closes the window, default is `27` (escape key)
-- **actions**: a string array listing allowable window actions:
-  - _Maximize_:
-  - _Minimize_:
-  - _Close_:
+- **actions**: a string array listing allowable window actions, which are represented by buttons on the window's top right corner:
+  - _Maximize_: window can be maximized; maximize button will be enabled
+  - _Minimize_: window can be minimized; minimize button will be enabled
+  - _Close_: window can be closed; close button will be present
