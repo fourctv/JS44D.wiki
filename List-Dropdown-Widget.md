@@ -7,5 +7,9 @@ The component's selector is **&lt;fourd-dropdown&gt;**, and it takes the followi
 
 # Example
 ```
-<fourd-dropdown class="fieldEntry" style="width: 120px;" listName="Status" [(selectedValue)]="currentRecord.LicenseStatus" (change)="currentRecord.LicenseStatus = $event.target.value"></fourd-dropdown>
+<fourd-dropdown class="fieldEntry" style="width: 120px;"
+                listName="Status" 
+                [(selectedValue)]="currentRecord.LicenseStatus" 
+                (change)="currentRecord.LicenseStatus = $event.target.value">
+</fourd-dropdown>
 ```
