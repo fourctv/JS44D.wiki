@@ -1,6 +1,6 @@
 This is a Web App wrapper component, that ensures that the application component runs authenticated. If upon app initialization, it is not yet authenticated to a 4D backend, this component will display a **Login** dialog to get user credentials and authenticate the user.
 
-This Component should be used in cases where your Application acts as a _workspace_ are for other sub-applications, usually lazy loaded, that run under it. But that can also run standalone. So the Web App wrapper will ensure those sub-apps run authenticated to the 4D Backend database.
+This Component should be used in cases where your Application acts as a _workspace_ area for other sub-applications, usually lazy loaded, that run under it. But those sub-applications may also run standalone. Thus the Web App wrapper will ensure those sub-apps run authenticated to the 4D Backend database, if running in standalone mode.
 
 The component's selector is **&lt;web-application&gt;**, and here is an example usage:
 ```
