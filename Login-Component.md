@@ -5,8 +5,8 @@ This Component provides a basic default Login dialog that takes a **user name** 
 It is a self-contained modal dialog that should be activated using code similar to:
 ```
 import { ViewContainerRef } from '@angular/core';
-import { LoginCmp } from '../login/login';
-import { Modal } from '../angular2-modal/providers/Modal';
+import { LoginCmp } from 'js44d/ui';
+import { Modal } from 'js44d/ui';
 ...
 constructor(public modal: Modal, private elementRef: ViewContainerRef, ...
 ...
