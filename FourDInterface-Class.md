@@ -7,10 +7,10 @@ The class provides the following static properties:
 - **currentUserID**: the currently signed in user ID (longint)
 - **authentication**:  authentication response object, returned by the **[REST_Authenticate](https://github.com/fourctv/FourDRESTApi/wiki/REST_Authenticate)** call
 - **sessionKey**: the current session token, that must be present in all requests sent to 4D
-- **fourDUrl**: the URL to the 4D Database backend web server; it defaults to the initiator URL but can be modified by the main app with the URL that points to 4D web server.
+- **fourDUrl**: the URL to the 4D Database backend web server; it defaults to the initiator URL but can be modified by the main app with the URL that points to the 4D web server.
 
 The class also generates the following events that can be trapped by the main app:
-- **userHasSignedIn**: that event is dispatched whenever a user has successfully signed is, after a call to the **signIn** function; the event's payload is the signed in user name
+- **userHasSignedIn**: that event is dispatched whenever a user has successfully signed in, after a call to the **signIn** function; the event's payload is the signed in user name
 
 The following functions are provided by this service class:
 
@@ -30,8 +30,7 @@ Example:
   this.fourD.call4DRESTMethod('REST_LoadData', body)
     .subscribe(
         response => {
-             let jsonData = response.json();
-              ..... do whatever you need to do with the response
+              ..... do whatever you need to do with the response, which is usually a JSON object
         },
         error => {
              console.log('error:' + error.text());
@@ -66,7 +65,7 @@ A function that will call 4D Database backend to obtain all items of a 4D Choice
 The function takes only one argument:
 - _listName_: the 4D Choice List name to retrieve
 
-Function returns a **Promise**, of an Array, which user can subscribe to it to get the 4D Choice List contents.
+Function returns a **Promise**, of a String Array, which user can subscribe to, in order to get the 4D Choice List contents.
 
 The retrieved 4D Choice Lists contents is cached by this class, so any subsequent calls for the same _listName_ will return immediately, without calling 4D. That reduces network traffic.
 
