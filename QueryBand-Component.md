@@ -47,7 +47,7 @@ The Query Band Component's *selector* is **&lt;query-band&gt;**, and it has the 
 # Events
 When any of the buttons on the Query Band are clicked, they generate events that user can subscribe to:
 - **queryFromQBE**: Advanced Query button clicked
-- **queryRefresh**: Refresh Query button clicked
+- **queryRefresh**: Refresh Query button clicked; if a Custom Query Form exists, this event's payload will come from the Custom Query Form's _currentQuery_ property 
 - **queryExportGrid**: Export to Excel button clicked
 - **queryManageSets**: Save/Reuse Searches/Sets button clicked
 - **queryAddRecord**: Add button clicked
@@ -57,7 +57,7 @@ When any of the buttons on the Query Band are clicked, they generate events that
 # Custom Query Form and Buttons
 The QueryBand Component includes two child components, which allow Users to add a custom Query Form and Custom Buttons that will appear in the right place. Those children components are:
 
-- **queryband**: that corresponds to the form area below the query buttons, and should be replaced by a user defined component form users can fill in to run a query on 4D
+- **queryband**: that corresponds to the form area below the query buttons, and should be replaced by a user defined component form users can fill in to run a query on 4D; such component shall include a _currentQuery_ property that returns a **Query String** to be sent to 4D
 - **custombuttonbar**: an area to the left of the Add/Edit/Delete buttons, which users can replace by a set of custom buttons
 
 Here is an example on how to replace both Directives with user defined stuff:
