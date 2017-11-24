@@ -12,7 +12,7 @@ The service is comprised of a provider class, **Modal**, and auxiliary classes *
 Here is an example on how to use it:
 ```
 import { ViewContainerRef } from '@angular/core';
-import { Modal } from 'js44D/ui';
+import { Modal } from 'js44D';
 import { LoginComponent } from '...';
 ...
    constructor (private modal: Modal, private hostViewRef: ViewContainerRef) {
