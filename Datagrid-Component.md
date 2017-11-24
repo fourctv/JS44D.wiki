@@ -8,7 +8,7 @@ The component is based on a [KendoUI Grid widget](https://docs.telerik.com/kendo
 The component is defined in the **JS44DModule**, which must be imported and declared on your own application's **NgModule**. Example:
 ```
 ...
-import { JS44DModule } from 'js44d/ui';
+import { JS44DModule } from 'js44d';
 ...
 
 @NgModule({
