@@ -6,7 +6,7 @@ Example:
 
 And here is a sample usage of the List Selector Dialog:
 ```
-import { ListSelectorDialog } from 'js44D/ui';
+import { ListSelectorDialog } from 'js44D';
 ...
 constructor(private selector:ListSelectorDialog) {}
 ...
