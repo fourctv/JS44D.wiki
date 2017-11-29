@@ -19,8 +19,8 @@ Data Models contain 3 types, blocks, of declarations:
 
 ## Field Declarations
 The array of Field Description objects that declare each field's metadata can take the following properties:
-- **name**: the field name; this is a mandatory property and corresponds to the field's getter/setter functions
-- **longname**: if a database table field, the is the 4D field name in dot long format, as in `table.field`
+- **name**: the field name; this is a mandatory property and corresponds to the field's getter/setter functions; it must be unique on a DataModel
+- **longname**: if a database table field, this is the 4D field name in dot long format, as in `table.field`
 - **type**: the field type, which can take the following values:
   - _text_: 4D field type alpha or text
   - _number_: 4D field is integer, longint or real
@@ -28,15 +28,15 @@ The array of Field Description objects that declare each field's metadata can ta
   - _date_: a 4D date type field
   - _time_: a 4D time field
   - _json_: field is a 4D Object
-- **formula**: field contents is calculated on 4D side; this property is a 4D expression that returns a String value; it is called when populating the record data
+- **formula**: field contents is calculated on 4D side; this property is a 4D expression that returns a String value; it is called by 4D RESTApi when populating the record data
 - **subTable**: represents a collection of related records; this property is a Data Model class that corresponds to the related record class declaration; _joinFK_ and _joinPK_ properties are required when declaring a _subTable_ field
 - **joinFK**: the name of the foreign key field in the related many table; in dot long format, `table.field`
 - **joinPK**: the name of the main table primary key field to use when retrieving the subordinate records; also in dot format, `table.field`
 - **isrelated**: indicates that the field is a related field, coming from a different table
 - **readonly**: field is read only, can't be modified
 - **list**: the name of 4D Choice List associated to the field
-- **required**: field is mandatory, that is, it cannot be empty when sending it to 4D
-- **length**: the field length, use only for Alpha fields
+- **required**: field is mandatory, that is, it cannot be empty when sending it to 4D for insert/update
+- **length**: the field length, used only for Alpha fields
 
 ## Example Data Model
 
