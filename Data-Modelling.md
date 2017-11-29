@@ -42,7 +42,7 @@ The array of Field Description objects that declare each field's metadata can ta
 
 Here is a complete example of a Data Model class definition:
 ```
-import { FourDModel } from '../../js44D/js44D/FourDModel';
+import { FourDModel } from 'js44D';
 
 export class Location extends FourDModel {
 
