@@ -67,7 +67,7 @@ The function takes 3 arguments:
   - _&gt;table.field_ : to sort records by table.field in ascending order
   - _&lt;table.field_ : to sort records by table.field in descending order
 
-When the record set has been received from 4D, this function will emit the ***loadDataComplete** event.
+When the record set has been received from 4D, this function will emit the **loadDataComplete** event.
 
 ### setOptions()
 Changes and sets new [kendo-ui options](https://docs.telerik.com/kendo-ui/api/javascript/ui/grid#methods-setOptions).
@@ -103,7 +103,7 @@ The HTML portion call's up the Datagrid selector and indicates its input values:
             </datagrid>
 ```
 
-The *model* and *columns* inputs bind to variables on the .ts side, tha indicates de *FourDModel* class that represet the records on the grid, and the columns to display:
+The *model* and *columns* inputs bind to variables on the .ts side, tha indicates de *FourDModel* class that represents the records on the grid, and the columns to display:
 ```
     //
     // Declare Datagrid input properties
@@ -123,3 +123,5 @@ The *model* and *columns* inputs bind to variables on the .ts side, tha indicate
         { title: 'Contrato Best', field: 'ContratoBest', width: 80 }
     ];
 ```
+
+In this example we use some kendo-ui options to apply date or currency formatting to columns. And indicate columns that have a limited number of values and can use a dropdown list for the column filter.
