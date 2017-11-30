@@ -42,7 +42,7 @@ The component's _selector_ is **&lt;datagrid&gt;**, and it has the following inp
 ### Events
 The **Datagrid** Component dispatches the following events:
 - **loadDataComplete**: emitted when grid data has been completely loaded; event's payload is the # of records received
-- **recordSelected**: emitted when a record is double-clicked; event's payload is the selected record instance
+- **recordSelected**: emitted when a record, grid row, is double-clicked; event's payload is the selected record instance
 
 ### Class Properties
 **Datagrid** instances have the following properties:
