@@ -103,7 +103,7 @@ The HTML portion call's up the Datagrid selector and indicates its input values:
             </datagrid>
 ```
 
-The *model* and *columns* inputs bind to variables on the .ts side, tha indicates de *FourDModel* class that represents the records on the grid, and the columns to display:
+The *model* and *columns* inputs bind to variables on the .ts side, and indicates de *FourDModel* class that represents the records on the grid, and the columns to display:
 ```
     //
     // Declare Datagrid input properties
