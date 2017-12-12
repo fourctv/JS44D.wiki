@@ -28,6 +28,7 @@ The array of Field Description objects that declare each field's metadata can ta
   - _date_: a 4D date type field
   - _time_: a 4D time field
   - _json_: field is a 4D Object
+  - _picture_: field is a picture
 - **formula**: field contents is calculated on 4D side; this property is a 4D expression that returns a String value; it is called by 4D RESTApi when populating the record data
 - **subTable**: represents a collection of related records; this property is a Data Model class that corresponds to the related record class declaration; _joinFK_ and _joinPK_ properties are required when declaring a _subTable_ field
 - **joinFK**: the name of the foreign key field in the related many table; in dot long format, `table.field`
