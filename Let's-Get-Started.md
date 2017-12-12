@@ -10,4 +10,4 @@ Make sure you enable 4D Web Server on your application and then proceed to creat
 
 As an alternative, you can start another copy of 4D and open the `SampleMethods.4dbase` database found in the same `Samples` directory. Then you can simply copy the methods between the two 4D instances.
 
-Except for the `On Web Authentication` method. You'll have to add a call to `RESTOWA` to you own OWA, or create one and copy its contents from the corresponding sample.
+Except for the `On Web Authentication` method. You'll have to add a call to `RESTOWA` to your own OWA, or create one and copy its contents from the corresponding sample.
