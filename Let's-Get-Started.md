@@ -23,3 +23,5 @@ There is a simple way to test if your 4D Application is ready to go the RESTApi.
 Download and unzip that file and drop its contents into your own `Webfolder`. You can copy the `fourDAdmin` directory as is, and then open it on your browser by using a URL pointing to your application, like `http://localhost:8080/fourDAdmin`.
 
 Then you can use the `FourDAdmin` web app to browse your database, query for records, view individual records, create/update/delete records, view and edit 4D Choice Lists. Using the `FourDAdmin` app will exercise most of the `RESTApi` calls and ensure your host methods are working as expected.
+
+## Let's get going with Angular
