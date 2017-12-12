@@ -12,6 +12,11 @@ As an alternative, you can start another copy of 4D and open the `SampleMethods.
 
 Except for the `On Web Authentication` method. You'll have to add a call to `RESTOWA` to your own OWA, or create one and copy its contents from the corresponding sample.
 
+You may have to edit/adjust some of those host methods to adhere to your own application characteristics:
+* **users_ValidateUser** - the sample tries to authenticate a user via 4D's password system; if you have your own user/password management system on your application you'll probably need to make adjustments to this sample
+* **users_GetUserGroups** - the sample build's a user's group list using 4D's password system; if you have your own user/password management system on your application you'll probably need to make adjustments to this sample
+* **users_GetUserOptions** - you may need to modify this sample to add your own application requirements for user privileges/properties
+
 ### Check if your 4D Application is ready to go
 There is a simple way to test if your 4D Application is ready to go the RESTApi. You can download the `FourDAdmin` web app and put it into your `Webfolder`. You can find the latest `FourDAdmin` build here: https://github.com/fourctv/fourdadmin/raw/master/distribution/fourDAdmin.zip
 
