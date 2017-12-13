@@ -27,6 +27,9 @@ Then you can use the `FourDAdmin` web app to browse your database, query for rec
 ## Let's get going with Angular
 There are a couple options to get going on Angular and 4D. It all depends on your needs and objectives.
 
+You can use any IDE platform or repository you feel comfortable with. My suggestion is **VSCode** for an IDE and **git** for 
+your repository needs.
+
 #### TeamMaestro seed
 If you're looking for a web and mobile solution, sharing code between both platforms, then one good option is to go with the [TeamMaestro](https://github.com/TeamMaestro/angular-native-seed), Angular native seed. That seed is perfect for a single repo, sharing code between web and mobile. TeamMaestro is based on Angular CLI and uses NativeScript for the mobile side. Instructions on how to get started with TeamMaestro can be found [here.](https://github.com/fourctv/JS44D/wiki/Using-TeamMaestro-Seed)
 
