@@ -25,3 +25,6 @@ Download and unzip that file and drop its contents into your own `Webfolder`. Yo
 Then you can use the `FourDAdmin` web app to browse your database, query for records, view individual records, create/update/delete records, view and edit 4D Choice Lists. Using the `FourDAdmin` app will exercise most of the `RESTApi` calls and ensure your host methods are working as expected.
 
 ## Let's get going with Angular
+There are a couple options to get going on Angular and 4D. It all depends on your needs and objectives.
+
+If you're looking for a web and mobile solution, sharing code between both platforms, then one good option is to go with the [TeamMaestro](https://github.com/TeamMaestro/angular-native-seed), Angular native seed. That seed is perfect for a single repo, sharing code between web and mobile. TeamMaestro is based on Angular CLI and uses NativeScript for the mobile side. Instructions on how to get started with TeamMaestro can be found [here.](https://github.com/fourctv/JS44D/wiki/Using-TeamMaestro-Seed)
