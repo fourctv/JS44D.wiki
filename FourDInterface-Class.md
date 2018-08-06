@@ -7,7 +7,11 @@ The class provides the following static properties:
 - **currentUserID**: the currently signed in user ID (longint)
 - **authentication**:  authentication response object, returned by the **[REST_Authenticate](https://github.com/fourctv/FourDRESTApi/wiki/REST_Authenticate)** call
 - **sessionKey**: the current session token, that must be present in all requests sent to 4D
-- **fourDUrl**: the URL to the 4D Database backend web server; it defaults to the initiator URL but can be modified by the main app with the URL that points to the 4D web server.
+- **fourDUrl**: the URL to the 4D Database backend web server; it defaults to `http://localhost:8080` but can be modified by the main app to point to your 4D web server URL. That can be easily done by using code like this in your `app.component.ts` **constructor** or **onInit** method:
+```
+FourDInterface.fourDUrl = 'http://4D webserver IP:port';
+```
+
 
 The class also generates the following events that can be trapped by the main app:
 - **userHasSignedIn**: that event is dispatched whenever a user has successfully signed in, after a call to the **signIn** function; the event's payload is the signed in user name
