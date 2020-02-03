@@ -33,6 +33,7 @@ The component's _selector_ is **&lt;datagrid&gt;**, and it has the following inp
 - **excelFilename**: Filename to use when exporting grid contents to Excel
 - **useLazyLoading**: option to use lazyloading, leaving paging to be done on server side (defaults to true)
 - **optimizeGridLoading**: if using a FourDModel, this flag will optimize the loading of data, by bringing only the columns used on the grid, instead of retrieving complete records
+- **pageable**: indicates if paging bar should be enabled or not (default true, enabled)
 - **pageSize**: if using lazyloading, defines the max # of records to retrieve from 4D when paging
 - **pageableRefresh**: enable refresh button on the paging bar (default true)
 - **pageableSizes**: to display page sizes drop down on the paging toolbar (default true)
@@ -71,6 +72,10 @@ When the record set has been received from 4D, this function will emit the **loa
 
 ### setOptions()
 Changes and sets new [kendo-ui options](https://docs.telerik.com/kendo-ui/api/javascript/ui/grid#methods-setOptions).
+
+### selectThisRow(rowNumber, autoScroll)
+Selected the indicated row. The ** rowNumber** argument is the row number to select, and starts at 1. The 
+**autoScroll** flag indicates if the grid should auto scroll to the selected row number, the default is **true**.
 
 ### refresh()
 Refresh DataGrid data. Resends the query to 4D and refreshes displayed data.
