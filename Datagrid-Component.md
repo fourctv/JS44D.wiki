@@ -33,7 +33,7 @@ The component's _selector_ is **&lt;datagrid&gt;**, and it has the following inp
 - **excelFilename**: Filename to use when exporting grid contents to Excel
 - **useLazyLoading**: option to use lazyloading, leaving paging to be done on server side (defaults to true)
 - **optimizeGridLoading**: if using a FourDModel, this flag will optimize the loading of data, by bringing only the columns used on the grid, instead of retrieving complete records
-- **pageable**: indicates if paging bar should be enabled or not (default true, enabled)
+- **pageable**: indicates if the paging bar should be enabled or not (default true, enabled)
 - **pageSize**: if using lazyloading, defines the max # of records to retrieve from 4D when paging
 - **pageableRefresh**: enable refresh button on the paging bar (default true)
 - **pageableSizes**: to display page sizes drop down on the paging toolbar (default true)
@@ -42,12 +42,15 @@ The component's _selector_ is **&lt;datagrid&gt;**, and it has the following inp
 
 ### Events
 The **Datagrid** Component dispatches the following events:
+- **initialized**: emitted right after the Kendo UI grid has been initialized
 - **loadDataComplete**: emitted when grid data has been completely loaded; event's payload is the # of records received
+- **rowSelected**: emitted when a record, grid row, is clicked; event's payload is the selected record instance
 - **recordSelected**: emitted when a record, grid row, is double-clicked; event's payload is the selected record instance
 
 ### Class Properties
 **Datagrid** instances have the following properties:
 - **dataProvider**: the Grid's **FourDCollection** instance
+- **gridObject**: the Grid's **Kendo UI** grid instance
 - **recordCount**: total record count on the current selection
 - **currentRecord**: currently selected record instance
 - **queryString**: previous query string used in the last query sent to 4D
@@ -74,7 +77,7 @@ When the record set has been received from 4D, this function will emit the **loa
 Changes and sets new [kendo-ui options](https://docs.telerik.com/kendo-ui/api/javascript/ui/grid#methods-setOptions).
 
 ### selectThisRow(rowNumber, autoScroll)
-Selected the indicated row. The ** rowNumber** argument is the row number to select, and starts at 1. The 
+Selects the indicated row. The ** rowNumber** argument is the row number to select _(it starts at 1)_. The 
 **autoScroll** flag indicates if the grid should auto scroll to the selected row number, the default is **true**.
 
 ### refresh()
