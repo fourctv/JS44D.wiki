@@ -63,6 +63,16 @@ Example:
             });
 ```
 
+## getRecordCount() Function
+Use this function to retrieve the number of records from a 4D Database, that match a given QueryString. It sends a [**REST_GetRecordCount**](https://github.com/fourctv/FourDRESTApi/wiki/REST_GetRecordCount) request to 4D, and returns the number of records found.
+
+The function call takes up to 3 arguments, all optional, except for the first two:
+- **tableName**: the name of the 4D Table to apply the **query**, and **filterOptions**, to.
+- **query**: a [_Query String_](https://github.com/fourctv/FourDRESTApi/wiki/The-JS44D-Query-String) with the criteria for the desired record selection to retrieve
+- **filterOptions**: an additional [_Query String_](https://github.com/fourctv/FourDRESTApi/wiki/The-JS44D-Query-String), to further reduce the resulting record selection; if set, the resulting record selection will have to meet both the _query_ and the _filterOptions_ criteria; if `null`, the default _filterOptions_ will be used; if _blank_, then it'll override the default _filterOptions_
+
+The function returns a *Promise*, which the caller can subscribe to in order to perform some action after the record count is received. The *Promise* **result** is the **number of records** that match the given criteria.
+
 ## get4DList Function
 A function that will call 4D Database backend to obtain all items of a 4D Choice List.
 
