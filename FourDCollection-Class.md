@@ -30,3 +30,14 @@ The function call takes up to 6 arguments, all optional, except for the first on
   - _&lt;table.field_ : to sort records by table.field in descending order
 
 The function returns a *Promise*, which the caller can subscribe to in order to perform some action after the record set is received. The *Promise* **result** is the **FourDModels** Array retrieved from 4D.
+
+
+## bulkDelete() Function
+Use this function to delete a set of records from a 4D Database, that match a given query. It sends a [**REST_BulkDelete**](https://github.com/fourctv/FourDRESTApi/wiki/REST_BulkDelete) request to 4D.
+
+The function call takes up to 3 arguments, all optional, except for the first two:
+- **tableName**: the table name to apply the given query, and whose records will be deleted from.
+- **query**: a [_Query String_](https://github.com/fourctv/FourDRESTApi/wiki/The-JS44D-Query-String) with the criteria for the desired record selection to delete
+- **filterOptions**: an additional [_Query String_](https://github.com/fourctv/FourDRESTApi/wiki/The-JS44D-Query-String), to further reduce the resulting record selection; if set, the resulting record selection will have to meet both the _query_ and the _filterOptions_ criteria; if `null`, the default _filterOptions_ will be used; if _blank_, then it'll override the default _filterOptions_
+
+The function returns a *Promise*, which the caller can subscribe to in order to perform some action after the record set is deleted. The *Promise* **result** is a JSON object that indicates if the deletion was completed successfully, and the actual number of records deleted, see [**REST_BulkDelete**](https://github.com/fourctv/FourDRESTApi/wiki/REST_BulkDelete) for details.
