@@ -64,7 +64,7 @@ Example:
 ```
 
 ## getRecordCount() Function
-Use this function to retrieve the number of records from a 4D Database, that match a given QueryString. It sends a [**REST_GetRecordCount**](https://github.com/fourctv/FourDRESTApi/wiki/REST_CountRecords) request to 4D, and returns the number of records found.
+Use this function to retrieve the number of records from a 4D Database, that match a given QueryString. It sends a [** REST_CountRecords**](https://github.com/fourctv/FourDRESTApi/wiki/REST_CountRecords) request to 4D, and returns the number of records found.
 
 The function call takes up to 3 arguments, all optional, except for the first two:
 - **tableName**: the name of the 4D Table to apply the **query**, and **filterOptions**, to.
