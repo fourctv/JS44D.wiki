@@ -83,11 +83,14 @@ Selects the indicated row. The ** rowNumber** argument is the row number to sele
 ### refresh()
 Refresh DataGrid data. Resends the query to 4D and refreshes displayed data.
 
+### refresh()
+Refresh DataGrid data. Resends the query to 4D and refreshes displayed data.
+
 ### selectedRow()
 Returns currently selected grid row. Method returns the *FourDModel* for the currently selected row.
 
-### selectedRowIndex()
-Method returns the index of the currently selected row.
+### updateSelectedRowData()
+Method will update the currently selected row data, and refresh the row's displayed data.
 
 ### selectedRows()
 This method returns currently selected rows indices, if multiple selection enabled.
